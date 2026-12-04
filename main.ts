@@ -1,2 +1,5 @@
-const salesLine: string = "Ventriloquists: our karaoke machine, $60 — finally, a duet partner who never moves his lips either.";
-const fs = await import("node:fs"); const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output"; fs.mkdirSync(outDir, { recursive: true }); fs.writeFileSync(`${outDir}/entry.txt`, salesLine, "utf8");
+import { mkdirSync as mkOut, writeFileSync as putText } from "node:fs";
+const targetDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const salesLine = "$4 comb: scalp massage, beard tidy, bottle opener—three jobs, zero hair required.";
+mkOut(targetDir, { recursive: true });
+putText(`${targetDir}/entry.txt`, salesLine + "\n", "utf8");
